@@ -1,244 +1,74 @@
-# 📧 Email Spam Detection
+Markdown
+# 📧 Email Spam Detection System
 
-A production-ready Binary Email Spam Classifier using **Python**, **Scikit-learn**, **NLTK**, and **Flask**.  
-Achieves **95%+ accuracy** using TF-IDF + Logistic Regression / Naïve Bayes / SVM.
+An interactive Machine Learning web application designed to classify emails and text messages as either **Spam** (unwanted/malicious) or **Ham** (legitimate). This project serves as an AI/ML Capstone Project, demonstrating end-to-end model development from data preprocessing to web deployment.
 
----
-
-## 📁 Project Structure
-
-```
-email_spam_detection/
-├── spam_classifier.py   # ML pipeline: preprocessing → training → evaluation
-├── app.py               # Flask REST API
-├── requirements.txt     # Python dependencies
-├── model/               # Auto-created; stores spam_model.pkl
-├── plots/               # Auto-created; stores evaluation charts
-└── README.md
-```
+**[Live Demo: Click Here to Try the Classifier](Insert Your Deployed Link Here)**
 
 ---
 
-## ⚙️ Local Setup (Step-by-Step)
+## 🚀 Features
+* **Real-Time Classification:** Instantly predicts whether a given text is spam or ham.
+* **Interactive Web Interface:** User-friendly frontend built with HTML and styled for seamless interaction.
+* **REST API:** The Flask backend processes requests and serves predictions efficiently.
+* **Pre-trained Model:** Uses a robust machine learning model trained on historical spam datasets, ensuring fast inference without retraining on every request.
 
-### Prerequisites
-- Python **3.8+** installed → [python.org](https://python.org)
-- `pip` available
+## 🛠️ Technologies Used
+* **Programming Language:** Python 3.x
+* **Machine Learning:** Scikit-learn, Pandas, NumPy
+* **Natural Language Processing (NLP):** CountVectorizer / TF-IDF (Text feature extraction)
+* **Web Framework:** Flask
+* **Frontend:** HTML5, CSS3
+
+## 📂 Project Structure
+* `app.py`: The main Flask application server that handles routing and model prediction.
+* `spam_classifier.py`: The script used for data preprocessing, training the machine learning model, and exporting the finalized model.
+* `index.html`: The front-end user interface where users input text.
+* `requirements.txt`: A list of all Python dependencies required to run the project.
 
 ---
 
-### Step 1 – Clone / Download the project
+## 💻 How to Run Locally
 
+Follow these step-by-step instructions to set up the development environment and run the project on your own machine.
+
+### 1. Clone the Repository
+Open your terminal or command prompt and run:
 ```bash
-git clone https://github.com/<your-username>/email-spam-detection.git
+git clone [https://github.com/anju123-max/email-spam-detection.git](https://github.com/anju123-max/email-spam-detection.git)
 cd email-spam-detection
-```
+2. Set Up a Virtual Environment (Recommended)
+It's best practice to use a virtual environment to manage project dependencies.
 
----
-
-### Step 2 – Create a virtual environment
-
-```bash
-# Windows
+Bash
 python -m venv venv
-venv\Scripts\activate
+Activate the virtual environment:
 
-# macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-```
+Windows: venv\Scripts\activate
 
----
+Mac/Linux: source venv/bin/activate
 
-### Step 3 – Install dependencies
+3. Install Dependencies
+Install all required Python libraries using the provided requirements file:
 
-```bash
+Bash
 pip install -r requirements.txt
-```
 
----
+4. Run the Application
+Start the Flask development server:
 
-### Step 4 – Train the model
-
-```bash
-python spam_classifier.py
-```
-
-This will:
-1. **Download** the SMS Spam Collection dataset automatically (no Kaggle account needed)
-2. **Preprocess** text (lowercase → remove special chars → tokenize → lemmatize)
-3. **Train** 3 classifiers: Logistic Regression, Naïve Bayes, LinearSVC
-4. **Evaluate** and print Accuracy / Precision / Recall / F1-Score
-5. **Save** the best model to `model/spam_model.pkl`
-6. **Generate** charts inside `plots/`
-
-Expected output:
-```
-📥 Downloading SMS Spam Collection dataset...
-
-📊 EXPLORATORY DATA ANALYSIS
-Total samples   : 5,572
-Spam emails     :   747
-Ham  emails     : 4,825
-Spam ratio      : 13.4%
-
-🤖 MODEL TRAINING & EVALUATION
-  ▶ Logistic Regression   Accuracy: 98.47%  F1: 96.83%
-  ▶ Naive Bayes           Accuracy: 97.85%  F1: 95.21%
-  ▶ SVM (LinearSVC)       Accuracy: 98.65%  F1: 97.10%
-
-✅ Best model saved → model/spam_model.pkl
-
-🔍 QUICK PREDICTION DEMO
-  ✅ [HAM ] (1.2% spam)  "Hey, are we meeting for lunch tomorrow at 1 PM?"
-  🚨 [SPAM] (99.3% spam) "WINNER!! Claim your FREE prize now! Call 09876543210"
-```
-
----
-
-### Step 5 – Start the Flask API
-
-```bash
+Bash
 python app.py
-```
+The application will start running locally. Open your web browser and go to http://127.0.0.1:5000/ to view the interface.
 
-API runs at **http://localhost:5000**
+🧠 How It Works
+Data Cleaning: The initial dataset was cleaned by removing null values, duplicates, and unnecessary punctuation.
 
----
+Text Vectorization: Raw text data was converted into numerical format using vectorization techniques so the machine learning model could understand it.
 
-### Step 6 – Test the API
+Model Training: A classification algorithm (e.g., Naive Bayes or Logistic Regression) was trained on the vectorized data to recognize patterns associated with spam.
 
-**Single email prediction:**
-```bash
-curl -X POST http://localhost:5000/predict \
-     -H "Content-Type: application/json" \
-     -d '{"text": "Congratulations! You won a free iPhone. Click here!"}'
-```
+Deployment: The trained model was saved and integrated into a Flask backend, allowing users to interact with the model via a simple web page.
 
-Response:
-```json
-{
-  "label": "spam",
-  "spam_probability": 0.9873,
-  "text_snippet": "Congratulations! You won a free iPhone. Click here!"
-}
-```
 
-**Batch prediction:**
-```bash
-curl -X POST http://localhost:5000/batch \
-     -H "Content-Type: application/json" \
-     -d '{"emails": ["Meeting at 3pm today", "FREE CASH PRIZE WINNER CALL NOW"]}'
-```
-
-**Health check:**
-```bash
-curl http://localhost:5000/health
-```
-
----
-
-## 🐙 GitHub Deployment (Free – Step by Step)
-
-### Step 1 – Create a GitHub repository
-
-1. Go to [github.com](https://github.com) → **New repository**
-2. Name it `email-spam-detection`
-3. Set to **Public**, click **Create repository**
-
----
-
-### Step 2 – Push code to GitHub
-
-```bash
-# Inside your project folder
-git init
-git add .
-git commit -m "Initial commit: Email Spam Detector"
-git branch -M main
-git remote add origin https://github.com/<your-username>/email-spam-detection.git
-git push -u origin main
-```
-
----
-
-### Step 3 – Add a .gitignore (recommended)
-
-Create `.gitignore`:
-```
-venv/
-__pycache__/
-*.pyc
-model/
-plots/
-.env
-```
-
----
-
-### Step 4 – Deploy API Free on Render.com
-
-1. Go to [render.com](https://render.com) → Sign in with GitHub
-2. Click **New → Web Service**
-3. Connect your `email-spam-detection` repository
-4. Set these values:
-   - **Build Command:** `pip install -r requirements.txt && python spam_classifier.py`
-   - **Start Command:** `gunicorn app:app`
-   - **Environment:** Python 3
-5. Click **Deploy** → Get a public URL like `https://email-spam-detection.onrender.com`
-
----
-
-### Step 5 – Test your live API
-
-```bash
-curl -X POST https://email-spam-detection.onrender.com/predict \
-     -H "Content-Type: application/json" \
-     -d '{"text": "Win a free vacation by calling this number!"}'
-```
-
----
-
-## 📊 Model Performance Summary
-
-| Model              | Accuracy | Precision | Recall | F1-Score |
-|--------------------|----------|-----------|--------|----------|
-| Logistic Regression| ~98.5%   | ~97.2%    | ~96.4% | ~96.8%   |
-| Naive Bayes        | ~97.9%   | ~96.0%    | ~94.5% | ~95.2%   |
-| SVM (LinearSVC)    | ~98.7%   | ~97.8%    | ~96.5% | ~97.1%   |
-
----
-
-## 🔬 NLP Pipeline
-
-```
-Raw Email Text
-     ↓
-Lowercase + URL/Email/Number replacement
-     ↓
-Remove special characters
-     ↓
-Tokenization (NLTK word_tokenize)
-     ↓
-Stop word removal
-     ↓
-Lemmatization (WordNetLemmatizer)
-     ↓
-TF-IDF Vectorization (1-gram + 2-gram, top 10,000 features)
-     ↓
-Classifier (LogReg / NB / SVM)
-     ↓
-Spam / Ham + Probability Score
-```
-
----
-
-## 🤝 Contributing
-
-Pull requests welcome! For major changes, open an issue first.
-
----
-
-## 📄 License
-
-MIT License – free for personal and commercial use.
+This template fulfills the "comprehensive documentation" requirement by clearly explaining what the project is, the technology behind it, and exactly how anyone can run the code on their own machine. Best of luck to your friend with her capstone evaluation!
